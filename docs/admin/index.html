@@ -1,0 +1,162 @@
+<!-- admin/index.html -->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ADMIN // PAULOXC6.GITHUB.IO</title>
+  <link rel="stylesheet" href="../assets/css/admin.css" />
+</head>
+<body>
+
+  <!-- TELA DE LOGIN -->
+  <section id="login-view" class="login-wrap">
+    <div class="panel login-box" data-label="AUTH_GATE">
+      <div class="panel-title">eDEX // ADMIN_ACCESS</div>
+      <p class="login-sub">Autentique-se via Firebase Auth para gerenciar os nós do pauloxc6.github.io.</p>
+      <form id="login-form">
+        <div class="field">
+          <label for="login-email">EMAIL</label>
+          <input type="email" id="login-email" placeholder="admin@dominio.com" required />
+        </div>
+        <div class="field">
+          <label for="login-password">PASSWORD</label>
+          <input type="password" id="login-password" placeholder="••••••••" required />
+        </div>
+        <button type="submit" class="btn btn-full">AUTHENTICATE</button>
+        <div id="login-error" class="msg-error"></div>
+      </form>
+    </div>
+  </section>
+
+  <!-- PAINEL ADMIN -->
+  <div id="admin-view" class="hidden">
+    <header class="topbar">
+      <div class="brand">
+        <span class="dot"></span>
+        <span>PAULOXC6 // NODE_CONTROLLER</span>
+      </div>
+      <div class="top-actions">
+        <span id="user-email" class="user-badge"></span>
+        <a href="../index.html" class="btn btn-ghost btn-sm">OPEN INDEX</a>
+        <button id="logout-btn" class="btn btn-danger btn-sm">LOGOUT</button>
+      </div>
+    </header>
+
+    <main class="dashboard">
+      <!-- COLUNA ESQUERDA: STATS + FORMULÁRIO -->
+      <aside>
+        <div class="stats-row">
+          <div class="stat-card">
+            <div id="stat-total" class="stat-val">0</div>
+            <div class="stat-lbl">TOTAL</div>
+          </div>
+          <div class="stat-card">
+            <div id="stat-online" class="stat-val">0</div>
+            <div class="stat-lbl">ONLINE</div>
+          </div>
+          <div class="stat-card">
+            <div id="stat-dev" class="stat-val">0</div>
+            <div class="stat-lbl">DEV</div>
+          </div>
+        </div>
+
+        <section class="panel" data-label="NODE_EDITOR">
+          <div id="form-title" class="panel-title">+ REGISTER_NODE</div>
+          <form id="site-form">
+            <input type="hidden" id="site-id" />
+
+            <div class="field">
+              <label for="site-name">NAME</label>
+              <input type="text" id="site-name" placeholder="Ex: Web Nmap Visual Mapper" required />
+            </div>
+
+            <div class="field">
+              <label for="site-url">URL</label>
+              <input type="url" id="site-url" placeholder="https://pauloxc6.github.io/..." required />
+            </div>
+
+            <div class="field">
+              <label for="site-category">CATEGORY</label>
+              <select id="site-category">
+                <option value="SEC">SEC</option>
+                <option value="DEV">DEV</option>
+                <option value="NET">NET</option>
+                <option value="TOOLS">TOOLS</option>
+                <option value="LABS">LABS</option>
+                <option value="DOCS">DOCS</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="site-status">STATUS</label>
+              <select id="site-status">
+                <option value="ONLINE">ONLINE</option>
+                <option value="DEV">DEV</option>
+                <option value="OFFLINE">OFFLINE</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="site-tags">TAGS (separadas por vírgula)</label>
+              <input type="text" id="site-tags" placeholder="bash, security, web" />
+            </div>
+
+            <div class="field">
+              <label for="site-desc">DESCRIPTION</label>
+              <textarea id="site-desc" placeholder="Breve descrição do site/projeto..."></textarea>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" id="save-btn" class="btn btn-full">SAVE_NODE</button>
+              <button type="button" id="cancel-btn" class="btn btn-ghost hidden">CANCEL</button>
+            </div>
+          </form>
+
+          <div id="console-log" class="console-log">
+            <div class="log-line info">[SYS] Firebase module ready. Waiting auth...</div>
+          </div>
+        </section>
+      </aside>
+
+      <!-- COLUNA DIREITA: LISTAGEM EM TEMPO REAL -->
+      <section class="panel" data-label="FIRESTORE_INDEX">
+        <div class="panel-title">INDEXED_NODES // REALTIME</div>
+
+        <div class="toolbar">
+          <input type="text" id="search-input" placeholder="grep node, url ou tag..." />
+          <select id="filter-category">
+            <option value="ALL">CAT: ALL</option>
+            <option value="SEC">SEC</option>
+            <option value="DEV">DEV</option>
+            <option value="NET">NET</option>
+            <option value="TOOLS">TOOLS</option>
+            <option value="LABS">LABS</option>
+            <option value="DOCS">DOCS</option>
+          </select>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>NODE</th>
+                <th>CAT</th>
+                <th>STATUS</th>
+                <th>ACTIONS</th>
+              </tr>
+            </thead>
+            <tbody id="sites-tbody">
+              <tr>
+                <td colspan="4" style="color: var(--muted); text-align:center;">Aguardando dados do Firestore...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="../assets/js/admin.js"></script>
+</body>
+</html>

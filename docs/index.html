@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>SYS.INDEX // pauloxc6.github.io</title>
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Share+Tech+Mono&display=swap" rel="stylesheet" />
+		<link rel="stylesheet" href="./assets/css/main.css" />
+	</head>
+	<body data-theme="cyan">
+		<!-- ===================================================================
+       BOOT SEQUENCE (AUTO-SKIP EM ~1.6s OU CLIQUE EM SKIP)
+       =================================================================== -->
+		<div id="boot-screen">
+			<div class="boot-box">
+				<div class="boot-title">
+					<span>eDEX-UI // KERNEL BOOT</span>
+					<span style="font-size: 0.74rem; color: var(--accent-soft)">v2.4.0</span>
+				</div>
+				<div id="boot-log" class="boot-log"></div>
+				<div class="boot-bar-wrap">
+					<div id="boot-bar-fill" class="boot-bar-fill"></div>
+				</div>
+				<button id="boot-skip-btn" class="boot-skip">[ SKIP ]</button>
+				<div style="clear: both"></div>
+			</div>
+		</div>
+
+		<!-- ===================================================================
+       SHELL DO DASHBOARD
+       =================================================================== -->
+		<div class="app-shell">
+			<!-- 1. HEADER -->
+			<header class="top-bar">
+				<div class="brand">
+					<div class="brand-dot"></div>
+					<div class="brand-title">SYS.INDEX <span>//</span> PAULOXC6.GITHUB.IO</div>
+				</div>
+
+				<div class="top-meta">
+					<div class="meta-item">LINK: <strong class="status-online">ONLINE // GITHUB PAGES</strong></div>
+					<div class="meta-item">UPTIME: <strong id="uptime-display">00:00:00</strong></div>
+					<div class="meta-item">
+						THEME:
+						<div class="theme-switcher" style="display: inline-flex; vertical-align: middle; margin-left: 6px">
+							<button class="theme-btn active" data-set-theme="cyan" title="Ciano Clássico eDEX"></button>
+							<button class="theme-btn" data-set-theme="green" title="Verde Matrix"></button>
+							<button class="theme-btn" data-set-theme="amber" title="Âmbar / Laranja"></button>
+							<button class="theme-btn" data-set-theme="purple" title="Roxo Synth"></button>
+						</div>
+					</div>
+				</div>
+			</header>
+
+			<!-- MAIN GRID -->
+			<main class="main-grid">
+				<!-- 2. PAINEL ESQUERDO: SYSTEM TELEMETRY -->
+				<aside class="panel">
+					<div class="panel-header">
+						<span>SYSTEM TELEMETRY</span>
+						<span class="badge">NODE_01</span>
+					</div>
+					<div class="telemetry-body">
+						<div class="clock-box">
+							<div id="clock-time" class="clock-time">00:00:00</div>
+							<div id="clock-date" class="clock-date">---</div>
+						</div>
+
+						<div class="globe-wrap">
+							<canvas id="globe-canvas"></canvas>
+							<div class="globe-label">NET.TOPOLOGY // 3D WIREFRAME</div>
+						</div>
+
+						<div class="stat-block">
+							<div class="stat-head"><span>CPU LOAD</span><span id="cpu-val" class="val">18%</span></div>
+							<div class="progress-track"><div id="cpu-bar" class="progress-fill" style="width: 18%"></div></div>
+						</div>
+
+						<div class="stat-block">
+							<div class="stat-head"><span>MEMORY (RAM)</span><span id="ram-val" class="val">42%</span></div>
+							<div class="progress-track"><div id="ram-bar" class="progress-fill" style="width: 42%"></div></div>
+						</div>
+
+						<div class="stat-block">
+							<div class="stat-head"><span>NET ACTIVITY</span><span id="net-val" class="val">1.2 MB/s</span></div>
+							<canvas id="net-canvas"></canvas>
+						</div>
+
+						<div class="host-info">
+							<span class="k">HOST</span><span class="v">pauloxc6</span> <span class="k">REPO</span><span class="v">pauloxc6.github.io</span> <span class="k">STATUS</span
+							><span class="v status-online">READY</span> <span class="k">ENGINE</span><span class="v">STATIC / HTML5</span>
+						</div>
+					</div>
+				</aside>
+
+				<!-- 3. PAINEL CENTRAL: INDEXADOR DE SITES -->
+				<section class="panel">
+					<div class="panel-header">
+						<span>/SITES/INDEX — DIRETÓRIO DE PROJETOS</span>
+						<span class="badge" id="header-node-count">0 NÓS</span>
+					</div>
+
+					<div class="indexer-toolbar">
+						<div class="search-row">
+							<div class="prompt-input-wrap">
+								<span class="prompt-prefix">&gt; grep</span>
+								<input id="search-input" type="text" placeholder="projeto, tag ou descrição..." autocomplete="off" />
+							</div>
+						</div>
+
+						<div class="filter-row">
+							<div class="filter-tabs" id="filter-tabs">
+								<button class="filter-btn active" data-cat="TODOS">TODOS</button>
+								<button class="filter-btn" data-cat="WEB">WEB</button>
+								<button class="filter-btn" data-cat="FERRAMENTAS">FERRAMENTAS</button>
+								<button class="filter-btn" data-cat="JOGOS">JOGOS</button>
+								<button class="filter-btn" data-cat="EXPERIMENTAL">EXPERIMENTAL</button>
+							</div>
+							<div id="count-indicator" class="count-indicator">EXIBINDO 0 DE 0</div>
+						</div>
+					</div>
+
+					<div id="sites-grid" class="sites-grid"></div>
+				</section>
+
+				<!-- 4. PAINEL DIREITO: TERMINAL INTERATIVO & LIVE LOG -->
+				<aside class="panel">
+					<div class="panel-header">
+						<span>TERMINAL &amp; LOG</span>
+						<span class="badge">SH // INTERACTIVE</span>
+					</div>
+
+					<div class="right-body">
+						<div class="terminal-wrap">
+							<div id="terminal-output" class="terminal-output"></div>
+							<form id="terminal-form" class="terminal-input-row">
+								<span class="term-prompt">pauloxc6:~$</span>
+								<input id="terminal-input" type="text" placeholder="digite 'help'" autocomplete="off" spellcheck="false" />
+							</form>
+						</div>
+
+						<div class="event-log-wrap">
+							<div class="panel-header" style="padding: 5px 12px; font-size: 0.68rem">
+								<span>EVENT LOG</span>
+								<span class="badge">LIVE</span>
+							</div>
+							<div id="event-log-list" class="event-log-list"></div>
+						</div>
+					</div>
+				</aside>
+			</main>
+
+			<!-- 5. BARRA INFERIOR: ATALHOS / TECLADO VIRTUAL -->
+			<footer class="bottom-dock">
+				<button class="key-btn" id="shortcut-reset"><kbd>ESC</kbd> RESET</button>
+				<button class="key-btn" id="shortcut-search"><kbd>/</kbd> SEARCH</button>
+				<a class="key-btn" href="https://github.com/pauloxc6" target="_blank" rel="noopener noreferrer"><kbd>G</kbd> GITHUB</a>
+				<button class="key-btn" id="shortcut-export"><kbd>JSON</kbd> EXPORT JSON</button>
+				<button class="key-btn" id="shortcut-clear-local" title="Restaura a lista padrão do código"><kbd>RST</kbd> DEFAULT</button>
+			</footer>
+		</div>
+
+		<!-- MODAL: + ADD_NODE -->
+		<div id="add-modal" class="modal-backdrop">
+			<div class="modal-box">
+				<div class="panel-header">
+					<span>+ ADD_NODE // NOVO SITE</span>
+					<span class="badge">LOCALSTORAGE</span>
+				</div>
+				<form id="add-node-form">
+					<div class="modal-body">
+						<div class="form-group">
+							<label for="node-name">NOME DO PROJETO *</label>
+							<input id="node-name" type="text" placeholder="Ex: Meu Portfólio v2" required />
+						</div>
+						<div class="form-group">
+							<label for="node-url">URL *</label>
+							<input id="node-url" type="url" placeholder="https://pauloxc6.github.io/meu-projeto" required />
+						</div>
+						<div class="form-group">
+							<label for="node-desc">DESCRIÇÃO CURTA *</label>
+							<textarea id="node-desc" rows="2" placeholder="Resumo rápido do que este site faz." required></textarea>
+						</div>
+						<div class="form-row">
+							<div class="form-group">
+								<label for="node-cat">CATEGORIA</label>
+								<select id="node-cat">
+									<option value="WEB">WEB</option>
+									<option value="FERRAMENTAS">FERRAMENTAS</option>
+									<option value="JOGOS">JOGOS</option>
+									<option value="EXPERIMENTAL">EXPERIMENTAL</option>
+								</select>
+							</div>
+							<div class="form-group">
+								<label for="node-status">STATUS</label>
+								<select id="node-status">
+									<option value="ONLINE">ONLINE</option>
+									<option value="BETA">BETA</option>
+									<option value="ARCHIVED">ARCHIVED</option>
+								</select>
+							</div>
+						</div>
+						<div class="form-group">
+							<label for="node-tags">TAGS (separadas por vírgula)</label>
+							<input id="node-tags" type="text" placeholder="HTML, CSS, JS" />
+						</div>
+					</div>
+					<div class="modal-footer">
+						<button type="button" id="cancel-modal-btn" class="filter-btn" style="padding: 8px 14px">CANCELAR</button>
+						<button type="submit" class="btn-cyber">SALVAR NÓ</button>
+					</div>
+				</form>
+			</div>
+		</div>
+
+		<!-- MODAL: EXPORT JSON -->
+		<div id="export-modal" class="modal-backdrop">
+			<div class="modal-box" style="max-width: 600px">
+				<div class="panel-header">
+					<span>EXPORTAR // ARRAY SITES (JSON)</span>
+					<span class="badge">PRONTO PARA COLAR</span>
+				</div>
+				<div class="modal-body">
+					<p style="font-size: 0.75rem; color: var(--accent-soft); line-height: 1.45">
+						Copie o JSON abaixo e substitua o conteúdo de <code style="color: var(--accent)">const SITES = [...]</code> no topo do script deste arquivo para tornar as alterações
+						permanentes no GitHub Pages.
+					</p>
+					<div class="form-group">
+						<textarea id="export-textarea" rows="11" readonly></textarea>
+					</div>
+				</div>
+				<div class="modal-footer">
+					<button type="button" id="close-export-btn" class="filter-btn" style="padding: 8px 14px">FECHAR</button>
+					<button type="button" id="copy-json-btn" class="btn-cyber">COPIAR JSON</button>
+				</div>
+			</div>
+		</div>
+
+		<!-- TOAST -->
+		<div id="toast"></div>
+		<script type="module" src="./assets/js/main.js"></script>
+	</body>
+</html>

@@ -1,0 +1,1015 @@
+/* =====================================================================
+       VARIÁVEIS DE TEMA (eDEX-UI COLOR SCHEMES)
+       Altere ou adicione novos temas facilmente aqui.
+       ===================================================================== */
+:root,
+[data-theme="cyan"] {
+	--bg-deep: #050a0e;
+	--bg-panel: rgba(10, 18, 24, 0.86);
+	--bg-panel-solid: #0a1218;
+	--bg-card: rgba(12, 24, 34, 0.72);
+	--bg-card-hover: rgba(0, 242, 255, 0.09);
+	--accent: #00f2ff;
+	--accent-soft: #aaccd8;
+	--accent-dim: rgba(0, 242, 255, 0.22);
+	--accent-glow: rgba(0, 242, 255, 0.35);
+	--text-main: #e6f7ff;
+	--text-muted: #7ba3b5;
+	--warn: #ffb800;
+	--danger: #ff3333;
+	--ok: #00ff9d;
+	--border: rgba(0, 242, 255, 0.32);
+	--grid-line: rgba(0, 242, 255, 0.045);
+}
+
+[data-theme="green"] {
+	--bg-deep: #040b06;
+	--bg-panel: rgba(8, 20, 12, 0.88);
+	--bg-panel-solid: #08140c;
+	--bg-card: rgba(10, 28, 16, 0.72);
+	--bg-card-hover: rgba(0, 255, 136, 0.09);
+	--accent: #00ff88;
+	--accent-soft: #a8e6c6;
+	--accent-dim: rgba(0, 255, 136, 0.22);
+	--accent-glow: rgba(0, 255, 136, 0.32);
+	--text-main: #e8fff3;
+	--text-muted: #6fa88b;
+	--warn: #ffd000;
+	--danger: #ff4747;
+	--ok: #00ff88;
+	--border: rgba(0, 255, 136, 0.32);
+	--grid-line: rgba(0, 255, 136, 0.045);
+}
+
+[data-theme="amber"] {
+	--bg-deep: #0c0804;
+	--bg-panel: rgba(24, 16, 8, 0.88);
+	--bg-panel-solid: #181008;
+	--bg-card: rgba(32, 20, 10, 0.72);
+	--bg-card-hover: rgba(255, 184, 0, 0.09);
+	--accent: #ffb800;
+	--accent-soft: #e6cfa0;
+	--accent-dim: rgba(255, 184, 0, 0.22);
+	--accent-glow: rgba(255, 184, 0, 0.32);
+	--text-main: #fff7e6;
+	--text-muted: #b5976c;
+	--warn: #ff7b00;
+	--danger: #ff3b30;
+	--ok: #9dff00;
+	--border: rgba(255, 184, 0, 0.32);
+	--grid-line: rgba(255, 184, 0, 0.045);
+}
+
+[data-theme="purple"] {
+	--bg-deep: #090510;
+	--bg-panel: rgba(18, 10, 30, 0.88);
+	--bg-panel-solid: #120a1e;
+	--bg-card: rgba(26, 14, 42, 0.72);
+	--bg-card-hover: rgba(191, 90, 242, 0.11);
+	--accent: #c77dff;
+	--accent-soft: #d9b8f5;
+	--accent-dim: rgba(199, 125, 255, 0.22);
+	--accent-glow: rgba(199, 125, 255, 0.35);
+	--text-main: #f5ebff;
+	--text-muted: #9b82b5;
+	--warn: #ffb800;
+	--danger: #ff4560;
+	--ok: #00f5d4;
+	--border: rgba(199, 125, 255, 0.35);
+	--grid-line: rgba(199, 125, 255, 0.05);
+}
+
+/* =====================================================================
+       RESET & FUNDO FUTURISTA (GRID + SCANLINE + VINHETA)
+       ===================================================================== */
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+	margin: 0;
+	padding: 0;
+}
+
+html,
+body {
+	height: 100%;
+	width: 100%;
+	background-color: var(--bg-deep);
+	color: var(--text-main);
+	font-family: "Share Tech Mono", "JetBrains Mono", monospace;
+	overflow-x: hidden;
+	-webkit-font-smoothing: antialiased;
+}
+
+body {
+	background-image: linear-gradient(var(--grid-line) 1px, transparent 1px), linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+	background-size: 36px 36px;
+	position: relative;
+}
+
+/* Scanline CRT sutil */
+body::before {
+	content: "";
+	position: fixed;
+	inset: 0;
+	pointer-events: none;
+	z-index: 900;
+	background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.14) 0px, rgba(0, 0, 0, 0.14) 1px, transparent 1px, transparent 3px);
+	opacity: 0.45;
+}
+
+/* Vinheta nas bordas */
+body::after {
+	content: "";
+	position: fixed;
+	inset: 0;
+	pointer-events: none;
+	z-index: 901;
+	background: radial-gradient(circle at center, transparent 58%, rgba(0, 0, 0, 0.72) 100%);
+}
+
+/* Scrollbar personalizada */
+::-webkit-scrollbar {
+	width: 6px;
+	height: 6px;
+}
+::-webkit-scrollbar-track {
+	background: rgba(0, 0, 0, 0.35);
+}
+::-webkit-scrollbar-thumb {
+	background: var(--accent-dim);
+	border: 1px solid var(--accent);
+}
+::-webkit-scrollbar-thumb:hover {
+	background: var(--accent);
+}
+
+/* =====================================================================
+       BOOT SEQUENCE OVERLAY
+       ===================================================================== */
+#boot-screen {
+	position: fixed;
+	inset: 0;
+	background: var(--bg-deep);
+	z-index: 1000;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	padding: 24px;
+	transition: opacity 0.4s ease, visibility 0.4s ease;
+}
+#boot-screen.hidden {
+	opacity: 0;
+	visibility: hidden;
+	pointer-events: none;
+}
+.boot-box {
+	width: 100%;
+	max-width: 560px;
+	border: 1px solid var(--accent);
+	background: rgba(5, 10, 14, 0.95);
+	padding: 24px;
+	box-shadow: 0 0 28px var(--accent-glow);
+	clip-path: polygon(0 12px, 12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%);
+}
+.boot-title {
+	font-size: 1.15rem;
+	color: var(--accent);
+	letter-spacing: 0.16em;
+	margin-bottom: 14px;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+}
+.boot-log {
+	font-family: "JetBrains Mono", monospace;
+	font-size: 0.78rem;
+	color: var(--accent-soft);
+	line-height: 1.65;
+	min-height: 120px;
+	margin-bottom: 16px;
+}
+.boot-bar-wrap {
+	width: 100%;
+	height: 6px;
+	background: var(--accent-dim);
+	overflow: hidden;
+	margin-bottom: 14px;
+}
+.boot-bar-fill {
+	height: 100%;
+	width: 0%;
+	background: var(--accent);
+	box-shadow: 0 0 12px var(--accent);
+	transition: width 0.25s linear;
+}
+.boot-skip {
+	background: transparent;
+	border: 1px solid var(--accent);
+	color: var(--accent);
+	padding: 6px 14px;
+	font-family: inherit;
+	font-size: 0.78rem;
+	letter-spacing: 0.12em;
+	cursor: pointer;
+	float: right;
+	transition: all 0.2s;
+}
+.boot-skip:hover {
+	background: var(--accent);
+	color: var(--bg-deep);
+}
+
+/* =====================================================================
+       ESTRUTURA PRINCIPAL (FULLSCREEN DASHBOARD)
+       ===================================================================== */
+.app-shell {
+	display: grid;
+	grid-template-rows: auto 1fr auto;
+	min-height: 100vh;
+	max-height: 100vh;
+	padding: 10px;
+	gap: 10px;
+}
+
+/* Painel padrão estilo eDEX-UI com cantos chanfrados e colchetes */
+.panel {
+	position: relative;
+	background: var(--bg-panel);
+	border: 1px solid var(--border);
+	clip-path: polygon(0 10px, 10px 0, calc(100% - 10px) 0, 100% 10px, 100% calc(100% - 10px), calc(100% - 10px) 100%, 10px 100%, 0 calc(100% - 10px));
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+}
+
+/* Colchetes de mira sutis nos cantos superiores/inferiores */
+.panel::before,
+.panel::after {
+	content: "";
+	position: absolute;
+	width: 14px;
+	height: 14px;
+	pointer-events: none;
+	z-index: 2;
+	border-color: var(--accent);
+	border-style: solid;
+}
+.panel::before {
+	top: 0;
+	left: 0;
+	border-width: 2px 0 0 2px;
+}
+.panel::after {
+	bottom: 0;
+	right: 0;
+	border-width: 0 2px 2px 0;
+}
+
+.panel-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 7px 14px;
+	background: linear-gradient(90deg, var(--accent-dim), transparent);
+	border-bottom: 1px solid var(--border);
+	font-size: 0.74rem;
+	letter-spacing: 0.14em;
+	color: var(--accent);
+	text-transform: uppercase;
+	flex-shrink: 0;
+}
+.panel-header .badge {
+	color: var(--accent-soft);
+	font-size: 0.68rem;
+	opacity: 0.85;
+}
+
+/* =====================================================================
+       1. BARRA SUPERIOR (HEADER)
+       ===================================================================== */
+.top-bar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	padding: 10px 16px;
+	background: var(--bg-panel);
+	border: 1px solid var(--border);
+	border-top: 2px solid var(--accent);
+	box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+}
+
+.brand {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+}
+.brand-dot {
+	width: 10px;
+	height: 10px;
+	background: var(--accent);
+	box-shadow: 0 0 12px var(--accent);
+	animation: pulse 2s infinite;
+}
+@keyframes pulse {
+	0%,
+	100% {
+		opacity: 1;
+		transform: scale(1);
+	}
+	50% {
+		opacity: 0.45;
+		transform: scale(0.85);
+	}
+}
+.brand-title {
+	font-size: 1.05rem;
+	letter-spacing: 0.14em;
+	color: var(--text-main);
+	font-weight: 700;
+}
+.brand-title span {
+	color: var(--accent);
+}
+
+.top-meta {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 16px;
+	font-size: 0.78rem;
+	color: var(--accent-soft);
+}
+.meta-item strong {
+	color: var(--accent);
+	font-weight: 500;
+}
+.status-online {
+	color: var(--ok);
+	text-shadow: 0 0 8px rgba(0, 255, 157, 0.4);
+}
+
+.theme-switcher {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+}
+.theme-btn {
+	width: 18px;
+	height: 18px;
+	border: 1px solid rgba(255, 255, 255, 0.3);
+	cursor: pointer;
+	transition: transform 0.15s, box-shadow 0.15s;
+	background: transparent;
+}
+.theme-btn:hover,
+.theme-btn.active {
+	transform: scale(1.18);
+	border-color: #fff;
+}
+.theme-btn[data-set-theme="cyan"] {
+	background: #00f2ff;
+	box-shadow: 0 0 6px #00f2ff;
+}
+.theme-btn[data-set-theme="green"] {
+	background: #00ff88;
+	box-shadow: 0 0 6px #00ff88;
+}
+.theme-btn[data-set-theme="amber"] {
+	background: #ffb800;
+	box-shadow: 0 0 6px #ffb800;
+}
+.theme-btn[data-set-theme="purple"] {
+	background: #c77dff;
+	box-shadow: 0 0 6px #c77dff;
+}
+
+/* =====================================================================
+       GRID PRINCIPAL (3 COLUNAS NO DESKTOP)
+       ===================================================================== */
+.main-grid {
+	display: grid;
+	grid-template-columns: 270px 1fr 310px;
+	gap: 10px;
+	min-height: 0;
+	overflow: hidden;
+}
+
+/* =====================================================================
+       2. PAINEL ESQUERDO (SYSTEM TELEMETRY)
+       ===================================================================== */
+.telemetry-body {
+	padding: 12px;
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	overflow-y: auto;
+}
+
+.clock-box {
+	text-align: center;
+	padding: 10px 6px;
+	border: 1px solid var(--border);
+	background: rgba(0, 0, 0, 0.3);
+}
+.clock-time {
+	font-size: 2rem;
+	letter-spacing: 0.08em;
+	color: var(--accent);
+	text-shadow: 0 0 14px var(--accent-glow);
+	line-height: 1.1;
+}
+.clock-date {
+	font-size: 0.76rem;
+	color: var(--accent-soft);
+	letter-spacing: 0.14em;
+	margin-top: 4px;
+	text-transform: uppercase;
+}
+
+.globe-wrap {
+	position: relative;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	border: 1px solid var(--border);
+	background: rgba(0, 0, 0, 0.35);
+	padding: 6px;
+}
+#globe-canvas {
+	width: 100%;
+	height: 155px;
+	display: block;
+}
+.globe-label {
+	position: absolute;
+	bottom: 6px;
+	left: 8px;
+	font-size: 0.65rem;
+	color: var(--text-muted);
+	letter-spacing: 0.12em;
+}
+
+.stat-block {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+}
+.stat-head {
+	display: flex;
+	justify-content: space-between;
+	font-size: 0.74rem;
+	color: var(--accent-soft);
+}
+.stat-head .val {
+	color: var(--accent);
+}
+.progress-track {
+	height: 7px;
+	background: rgba(0, 0, 0, 0.45);
+	border: 1px solid var(--border);
+	overflow: hidden;
+}
+.progress-fill {
+	height: 100%;
+	background: linear-gradient(90deg, var(--accent-dim), var(--accent));
+	box-shadow: 0 0 8px var(--accent-glow);
+	transition: width 0.6s ease;
+}
+
+#net-canvas {
+	width: 100%;
+	height: 54px;
+	border: 1px solid var(--border);
+	background: rgba(0, 0, 0, 0.35);
+	display: block;
+}
+
+.host-info {
+	border-top: 1px dashed var(--border);
+	padding-top: 10px;
+	display: grid;
+	grid-template-columns: auto 1fr;
+	gap: 4px 10px;
+	font-size: 0.74rem;
+}
+.host-info .k {
+	color: var(--text-muted);
+}
+.host-info .v {
+	color: var(--accent-soft);
+	text-align: right;
+}
+
+/* =====================================================================
+       3. PAINEL CENTRAL (INDEXADOR DE SITES)
+       ===================================================================== */
+.indexer-toolbar {
+	padding: 12px 14px;
+	border-bottom: 1px solid var(--border);
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	background: rgba(0, 0, 0, 0.25);
+	flex-shrink: 0;
+}
+
+.search-row {
+	display: flex;
+	gap: 8px;
+	align-items: center;
+}
+.prompt-input-wrap {
+	flex: 1;
+	display: flex;
+	align-items: center;
+	border: 1px solid var(--border);
+	background: rgba(0, 0, 0, 0.5);
+	padding: 0 10px;
+	transition: border-color 0.2s, box-shadow 0.2s;
+}
+.prompt-input-wrap:focus-within {
+	border-color: var(--accent);
+	box-shadow: 0 0 12px var(--accent-dim);
+}
+.prompt-prefix {
+	color: var(--accent);
+	font-size: 0.85rem;
+	margin-right: 8px;
+	white-space: nowrap;
+	user-select: none;
+}
+#search-input {
+	width: 100%;
+	background: transparent;
+	border: none;
+	outline: none;
+	color: var(--text-main);
+	font-family: "JetBrains Mono", monospace;
+	font-size: 0.86rem;
+	padding: 9px 0;
+}
+#search-input::placeholder {
+	color: var(--text-muted);
+}
+
+.btn-cyber {
+	background: transparent;
+	border: 1px solid var(--accent);
+	color: var(--accent);
+	padding: 8px 14px;
+	font-family: inherit;
+	font-size: 0.78rem;
+	letter-spacing: 0.1em;
+	cursor: pointer;
+	white-space: nowrap;
+	transition: all 0.2s;
+}
+.btn-cyber:hover {
+	background: var(--accent);
+	color: var(--bg-deep);
+	box-shadow: 0 0 14px var(--accent-glow);
+}
+
+.filter-row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+}
+.filter-tabs {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+}
+.filter-btn {
+	background: rgba(0, 0, 0, 0.4);
+	border: 1px solid var(--border);
+	color: var(--text-muted);
+	padding: 4px 10px;
+	font-family: inherit;
+	font-size: 0.72rem;
+	letter-spacing: 0.1em;
+	cursor: pointer;
+	transition: all 0.18s;
+}
+.filter-btn:hover {
+	color: var(--text-main);
+	border-color: var(--accent);
+}
+.filter-btn.active {
+	background: var(--accent-dim);
+	border-color: var(--accent);
+	color: var(--accent);
+}
+.count-indicator {
+	font-size: 0.72rem;
+	color: var(--text-muted);
+	letter-spacing: 0.08em;
+}
+
+/* Grade de Cards de Sites */
+.sites-grid {
+	padding: 14px;
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+	gap: 12px;
+	overflow-y: auto;
+	align-content: start;
+}
+
+.site-card {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	gap: 10px;
+	padding: 14px;
+	background: var(--bg-card);
+	border: 1px solid var(--border);
+	clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+	transition: transform 0.18s ease, border-color 0.2s, background 0.2s, box-shadow 0.2s;
+}
+.site-card:hover {
+	transform: translateY(-2px);
+	border-color: var(--accent);
+	background: var(--bg-card-hover);
+	box-shadow: 0 0 18px var(--accent-dim);
+}
+
+.card-top {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	font-size: 0.7rem;
+	color: var(--text-muted);
+	border-bottom: 1px dashed var(--border);
+	padding-bottom: 6px;
+}
+.card-path {
+	color: var(--accent-soft);
+	font-family: "JetBrains Mono", monospace;
+}
+.status-pill {
+	padding: 2px 6px;
+	font-size: 0.64rem;
+	letter-spacing: 0.08em;
+	border: 1px solid currentColor;
+}
+.status-ONLINE {
+	color: var(--ok);
+}
+.status-BETA {
+	color: var(--warn);
+}
+.status-ARCHIVED {
+	color: var(--danger);
+}
+
+.card-title {
+	font-size: 1.05rem;
+	color: var(--text-main);
+	letter-spacing: 0.06em;
+	margin-bottom: 4px;
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+.card-id {
+	color: var(--accent);
+	font-size: 0.85rem;
+}
+.card-desc {
+	font-family: "JetBrains Mono", monospace;
+	font-size: 0.75rem;
+	color: var(--accent-soft);
+	line-height: 1.48;
+}
+
+.card-tags {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 5px;
+	margin-top: 6px;
+}
+.tag {
+	font-size: 0.65rem;
+	padding: 2px 6px;
+	background: rgba(0, 0, 0, 0.45);
+	border: 1px solid var(--border);
+	color: var(--text-muted);
+}
+
+.card-actions {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	margin-top: 4px;
+}
+.card-link {
+	flex: 1;
+	text-align: center;
+	text-decoration: none;
+	padding: 6px 10px;
+	border: 1px solid var(--accent);
+	color: var(--accent);
+	font-size: 0.75rem;
+	letter-spacing: 0.12em;
+	transition: all 0.2s;
+}
+.card-link:hover {
+	background: var(--accent);
+	color: var(--bg-deep);
+}
+.card-del {
+	background: transparent;
+	border: 1px solid rgba(255, 51, 51, 0.5);
+	color: var(--danger);
+	padding: 6px 8px;
+	font-family: inherit;
+	font-size: 0.72rem;
+	cursor: pointer;
+}
+.card-del:hover {
+	background: var(--danger);
+	color: #fff;
+}
+
+.empty-state {
+	grid-column: 1 / -1;
+	text-align: center;
+	padding: 40px 20px;
+	color: var(--text-muted);
+	border: 1px dashed var(--border);
+}
+
+/* =====================================================================
+       4. PAINEL DIREITO (INTERACTIVE TERMINAL & LIVE LOG)
+       ===================================================================== */
+.right-body {
+	display: grid;
+	grid-template-rows: 1fr 145px;
+	min-height: 0;
+	height: 100%;
+}
+
+.terminal-wrap {
+	display: flex;
+	flex-direction: column;
+	min-height: 0;
+	border-bottom: 1px solid var(--border);
+	background: rgba(0, 0, 0, 0.42);
+}
+.terminal-output {
+	flex: 1;
+	overflow-y: auto;
+	padding: 10px 12px;
+	font-family: "JetBrains Mono", monospace;
+	font-size: 0.74rem;
+	line-height: 1.55;
+	color: var(--accent-soft);
+	word-break: break-word;
+}
+.term-line {
+	margin-bottom: 4px;
+}
+.term-cmd {
+	color: var(--accent);
+}
+.term-ok {
+	color: var(--ok);
+}
+.term-warn {
+	color: var(--warn);
+}
+.term-err {
+	color: var(--danger);
+}
+
+.terminal-input-row {
+	display: flex;
+	align-items: center;
+	padding: 8px 10px;
+	border-top: 1px solid var(--border);
+	background: rgba(0, 0, 0, 0.55);
+	gap: 6px;
+}
+.term-prompt {
+	color: var(--accent);
+	font-family: "JetBrains Mono", monospace;
+	font-size: 0.76rem;
+	white-space: nowrap;
+}
+#terminal-input {
+	flex: 1;
+	background: transparent;
+	border: none;
+	outline: none;
+	color: var(--text-main);
+	font-family: "JetBrains Mono", monospace;
+	font-size: 0.78rem;
+}
+
+.event-log-wrap {
+	display: flex;
+	flex-direction: column;
+	min-height: 0;
+	background: rgba(0, 0, 0, 0.3);
+}
+.event-log-list {
+	flex: 1;
+	overflow-y: auto;
+	padding: 8px 12px;
+	font-family: "JetBrains Mono", monospace;
+	font-size: 0.68rem;
+	line-height: 1.5;
+	color: var(--text-muted);
+}
+.log-entry span.ts {
+	color: var(--accent);
+	margin-right: 6px;
+}
+
+/* =====================================================================
+       5. BARRA INFERIOR (TECLADO / ATALHOS RÁPIDOS)
+       ===================================================================== */
+.bottom-dock {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	padding: 8px 12px;
+	background: var(--bg-panel);
+	border: 1px solid var(--border);
+	border-bottom: 2px solid var(--accent);
+}
+
+.key-btn {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	background: rgba(0, 0, 0, 0.55);
+	border: 1px solid var(--border);
+	color: var(--accent-soft);
+	padding: 6px 12px;
+	font-family: inherit;
+	font-size: 0.74rem;
+	letter-spacing: 0.08em;
+	cursor: pointer;
+	text-decoration: none;
+	transition: all 0.16s;
+	clip-path: polygon(0 5px, 5px 0, 100% 0, 100% calc(100% - 5px), calc(100% - 5px) 100%, 0 100%);
+}
+.key-btn kbd {
+	color: var(--accent);
+	font-family: "JetBrains Mono", monospace;
+	font-size: 0.7rem;
+	border: 1px solid var(--accent-dim);
+	padding: 1px 5px;
+	background: rgba(0, 0, 0, 0.4);
+}
+.key-btn:hover {
+	border-color: var(--accent);
+	color: var(--text-main);
+	background: var(--accent-dim);
+}
+
+/* =====================================================================
+       MODAL (+ ADD_NODE / EXPORT JSON)
+       ===================================================================== */
+.modal-backdrop {
+	position: fixed;
+	inset: 0;
+	background: rgba(0, 0, 0, 0.76);
+	backdrop-filter: blur(4px);
+	z-index: 950;
+	display: none;
+	align-items: center;
+	justify-content: center;
+	padding: 16px;
+}
+.modal-backdrop.open {
+	display: flex;
+}
+.modal-box {
+	width: 100%;
+	max-width: 500px;
+	background: var(--bg-panel-solid);
+	border: 1px solid var(--accent);
+	box-shadow: 0 0 32px var(--accent-glow);
+	clip-path: polygon(0 12px, 12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%);
+	overflow: hidden;
+}
+.modal-body {
+	padding: 16px;
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+.form-group {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+}
+.form-group label {
+	font-size: 0.72rem;
+	color: var(--accent);
+	letter-spacing: 0.1em;
+}
+.form-group input,
+.form-group select,
+.form-group textarea {
+	background: rgba(0, 0, 0, 0.55);
+	border: 1px solid var(--border);
+	color: var(--text-main);
+	padding: 8px 10px;
+	font-family: "JetBrains Mono", monospace;
+	font-size: 0.8rem;
+	outline: none;
+}
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+	border-color: var(--accent);
+}
+.form-row {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 10px;
+}
+.modal-footer {
+	display: flex;
+	justify-content: flex-end;
+	gap: 8px;
+	padding: 12px 16px;
+	border-top: 1px solid var(--border);
+	background: rgba(0, 0, 0, 0.3);
+}
+
+/* Toast discreto (substitui alert()) */
+#toast {
+	position: fixed;
+	bottom: 66px;
+	right: 18px;
+	z-index: 980;
+	padding: 9px 14px;
+	background: var(--bg-panel-solid);
+	border: 1px solid var(--accent);
+	color: var(--accent);
+	font-size: 0.76rem;
+	letter-spacing: 0.08em;
+	box-shadow: 0 0 16px var(--accent-glow);
+	opacity: 0;
+	transform: translateY(10px);
+	pointer-events: none;
+	transition: all 0.25s ease;
+}
+#toast.show {
+	opacity: 1;
+	transform: translateY(0);
+}
+
+/* =====================================================================
+       RESPONSIVIDADE (TABLET & MOBILE)
+       ===================================================================== */
+@media (max-width: 1120px) {
+	.app-shell {
+		max-height: none;
+		height: auto;
+	}
+	.main-grid {
+		grid-template-columns: 1fr;
+		overflow: visible;
+	}
+	.right-body {
+		grid-template-rows: 260px 140px;
+	}
+	.sites-grid {
+		max-height: none;
+	}
+	.telemetry-body {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+		align-items: start;
+	}
+}
+
+@media (max-width: 600px) {
+	.top-bar {
+		flex-direction: column;
+		align-items: flex-start;
+	}
+	.form-row {
+		grid-template-columns: 1fr;
+	}
+	.search-row {
+		flex-direction: column;
+		align-items: stretch;
+	}
+}
